@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Générateur d’Images & Logos</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #0d0d0d;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            animation: fadeIn 1s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        header {
+            width: 100%;
+            padding: 25px;
+            text-align: center;
+            font-size: 28px;
+            font-weight: bold;
+            background: linear-gradient(90deg, #1a1a1a, #2d2d2d);
+            border-bottom: 2px solid #333;
+            animation: slideDown 0.8s ease-out;
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .container {
+            margin-top: 40px;
+            width: 90%;
+            max-width: 700px;
+            background: #1c1c1c;
+            padding: 25px;
+            border-radius: 14px;
+            position: relative;
+            animation: fadeUp 1s ease-out;
+        }
+
+        .container::before {
+            content: "";
+            position: absolute;
+            top: -4px;
+            left: -4px;
+            right: -4px;
+            bottom: -4px;
+            border-radius: 14px;
+            background: linear-gradient(45deg, #4f8cff, #9c4fff, #ff4fae);
+            z-index: -1;
+            filter: blur(20px);
+            animation: glow 4s linear infinite;
+        }
+
+        @keyframes glow {
+            0% { filter: blur(20px) brightness(1); }
+            50% { filter: blur(30px) brightness(1.5); }
+            100% { filter: blur(20px) brightness(1); }
+        }
+
+        @keyframes fadeUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        textarea, button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            border-radius: 6px;
+            border: none;
+            font-size: 16px;
+        }
+
+        textarea {
+            height: 120px;
+            resize: none;
+            animation: fadeUp 1.3s ease-out;
+        }
+
+        button {
+            background: #4f8cff;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s ease;
+            animation: fadeUp 1.4s ease-out;
+        }
+
+        button:hover {
+            background: #2f6cff;
+            transform: scale(1.05);
+            box-shadow: 0 0 15px #4f8cff;
+        }
+
+        .result {
+            margin-top: 25px;
+            text-align: center;
+            animation: fadeUp 1.5s ease-out;
+        }
+
+        img {
+            max-width: 100%;
+            margin-top: 20px;
+            border-radius: 12px;
+            display: none;
+            opacity: 0;
+            transition: opacity 1s ease-in;
+            box-shadow: 0 0 20px #000;
+        }
+    </style>
+</head>
+<body>
+
+<header>✨ Générateur d’Images & Logos ✨</header>
+
+<div class="container">
+    <h3 style="animation: fadeUp 1.1s;">Décris l'image ou le logo que tu veux :</h3>
+
+    <textarea id="prompt" placeholder="Exemple : logo moderne bleu, style minimaliste..."></textarea>
+
+    <button onclick="generateImage()">Générer</button>
+
+    <div class="result">
+        <h3 id="status"></h3>
+        <img id="outputImage">
+    </div>
+</div>
+
+<script>
+async function generateImage() {
+    const prompt = document.getElementById('prompt').value;
+    const status = document.getElementById('status');
+    const output = document.getElementById('outputImage');
+
+    if (!prompt.trim()) {
+        status.innerText = "❗ Merci d'écrire une description.";
+        return;
+    }
+
+    status.innerText = "⏳ Génération en cours...";
+    output.style.display = "none";
+    output.style.opacity = 0;
+
+    // 🎨 TEMP : image de démo (à remplacer par ton API)
+    const image_url = "https://picsum.photos/800?random=" + Math.random();
+
+    status.innerText = "✔️ Image générée :";
+    output.src = image_url;
+    output.style.display = "block";
+
+    setTimeout(() => {
+        output.style.opacity = 1;
+    }, 50);
+}
+</script>
+
+</body>
+</html>
